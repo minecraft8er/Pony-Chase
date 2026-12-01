@@ -128,57 +128,6 @@ function displayCards() {
         return;
     }
 
-    cards.forEach((card, index) => {
-
-        // Create the card button
-        const cardElement = document.createElement("button");
-
-        cardElement.type = "button";
-        cardElement.className = "chase-card";
-        cardElement.setAttribute("aria-label", "View " + card.name);
-
-        // Display card artwork
-        if (card.image) {
-
-            const image = document.createElement("img");
-
-            image.src = card.image;
-            image.alt = card.name;
-            image.className = "chase-card-image";
-
-            cardElement.appendChild(image);
-
-        } else {
-
-            const placeholder = document.createElement("div");
-
-            placeholder.className = "card-placeholder";
-            placeholder.textContent = "No Image";
-
-            cardElement.appendChild(placeholder);
-
-        }
-
-        // Card name appears on hover
-        const name = document.createElement("span");
-
-        name.className = "card-hover-name";
-        name.textContent = card.name;
-
-        cardElement.appendChild(name);
-
-        // Open card details when clicked
-        cardElement.addEventListener("click", () => {
-
-            openCardDetails(index);
-
-        });
-
-        cardList.appendChild(cardElement);
-
-    });
-
-}
 
 
 // 5B. OPEN CARD DETAILS
