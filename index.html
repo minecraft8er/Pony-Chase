@@ -1,1 +1,57 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pony Chase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Pony Chase</h1>
+        <p>Our little corner of Equestria</p>
+    </header>
+
+    <main>
+
+        <nav class="profile-tabs">
+            <button class="tab-button active" data-profile="you">
+                My Chase Cards
+            </button>
+
+            <button class="tab-button" data-profile="girlfriend">
+                Her Chase Cards
+            </button>
+        </nav>
+
+        <section class="chase-section">
+
+            <div class="section-header">
+                <h2 id="profile-title">My Chase Cards</h2>
+
+                <button id="add-card-button">
+                    + Add Card
+                </button>
+            </div>
+
+            <div id="card-list" class="card-list">
+                <p class="empty-message">
+                    No chase cards yet! Add your first card.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with love ♡</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
