@@ -1,1 +1,148 @@
 
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fdf5ff;
+    color: #57445f;
+}
+
+/* Website header */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #eac8f5, #f8d9e9, #d9e9ff);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+    color: #805493;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #765c80;
+}
+
+/* Main content */
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* Profile tabs */
+.profile-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.tab-button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 12px;
+    background-color: #eee1f5;
+    color: #765c80;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-button:hover {
+    background-color: #e2c9ef;
+}
+
+.tab-button.active {
+    background-color: #c99cdd;
+    color: white;
+}
+
+/* Chase card section */
+.chase-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(120, 80, 140, 0.08);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    margin: 0;
+    color: #805493;
+}
+
+/* Add card button */
+#add-card-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #d9b5eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#add-card-button:hover {
+    background-color: #bd8ed6;
+}
+
+/* Card list */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    min-height: 120px;
+}
+
+.empty-message {
+    color: #a18da9;
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 35px 10px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #a18da9;
+}
+
+/* Mobile layout */
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 34px;
+    }
+
+    .profile-tabs {
+        gap: 8px;
+    }
+
+    .tab-button {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .section-header {
+        gap: 12px;
+    }
+
+    .section-header h2 {
+        font-size: 19px;
+    }
+}
+
