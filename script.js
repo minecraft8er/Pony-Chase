@@ -43,6 +43,19 @@ const formContainer = document.getElementById("card-form-container");
 const cardForm = document.getElementById("card-form");
 
 const cancelButton = document.getElementById("cancel-card-button");
+// Card detail window elements
+const cardModal = document.getElementById("card-modal");
+const closeModalButton = document.getElementById("close-modal");
+const modalImage = document.getElementById("modal-image");
+const modalNoImage = document.getElementById("modal-no-image");
+const modalName = document.getElementById("modal-name");
+const modalRarity = document.getElementById("modal-rarity");
+const modalSet = document.getElementById("modal-set");
+const modalPack = document.getElementById("modal-pack");
+const modalChance = document.getElementById("modal-chance");
+const modalRemoveButton = document.getElementById("modal-remove");
+
+let selectedCardIndex = null;
 
 
 // 3. SAVE CARDS TO BROWSER
