@@ -26,9 +26,9 @@ function switchProfile(profile) {
 
     // Update the page title
     if (profile === "you") {
-        profileTitle.textContent = "My Chase Cards";
+        profileTitle.textContent = "Vel's Chase Cards";
     } else {
-        profileTitle.textContent = "Her Chase Cards";
+        profileTitle.textContent = "Ari's Chase Cards";
     }
 
     // Update which tab looks active
