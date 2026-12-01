@@ -265,3 +265,195 @@ footer {
 .remove-card-button:hover {
     background-color: #edc5d8;
 }
+
+/* ==================================
+   TRADING CARD DISPLAY
+================================== */
+
+.chase-card {
+    position: relative;
+    padding: 0;
+    border: 2px solid #ead8f3;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: #f2eafa;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.chase-card:hover,
+.chase-card:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(120, 80, 140, 0.2);
+}
+
+.chase-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.card-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9c80aa;
+    padding: 15px;
+    text-align: center;
+}
+
+.card-hover-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px 10px 12px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    background: linear-gradient(transparent, rgba(55, 35, 65, 0.85));
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.chase-card:hover .card-hover-name,
+.chase-card:focus-visible .card-hover-name {
+    opacity: 1;
+}
+
+
+/* ==================================
+   CARD DETAIL WINDOW
+================================== */
+
+.card-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(50, 30, 60, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card-modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+    background: #fffaff;
+    border: 2px solid #ead8f3;
+    border-radius: 18px;
+    padding: 30px;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #805493;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.modal-card-layout {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.modal-image-container {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.modal-image-container img {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.modal-no-image {
+    min-height: 250px;
+    background: #f2eafa;
+    color: #9c80aa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.modal-no-image.hidden {
+    display: none;
+}
+
+.modal-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-card-info h2 {
+    color: #805493;
+    margin-top: 0;
+    padding-right: 20px;
+}
+
+.modal-details {
+    margin-top: 20px;
+    line-height: 1.7;
+    color: #765c80;
+    overflow-wrap: anywhere;
+}
+
+.modal-details p {
+    margin: 12px 0;
+}
+
+#modal-remove {
+    margin-top: 20px;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 550px) {
+
+    .modal-content {
+        padding: 35px 20px 20px;
+    }
+
+    .modal-card-layout {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .modal-image-container {
+        width: 100%;
+        max-width: 230px;
+    }
+
+    .modal-image-container img {
+        max-height: 40vh;
+    }
+
+    .modal-card-info {
+        width: 100%;
+    }
+
+}
