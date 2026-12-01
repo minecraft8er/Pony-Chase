@@ -1,73 +1,315 @@
 
-// Keep track of which profile is currently selected
+// ===================================
+// PONY CHASE - MAIN JAVASCRIPT
+// ===================================
+
+
+// 1. PROFILE AND CARD STORAGE
+
 let currentProfile = "you";
 
-// Store each person's chase cards separately
 let chaseCards = {
     you: [],
     girlfriend: []
 };
 
-// Find the profile buttons
+// Load saved cards from browser storage
+const savedCards = localStorage.getItem("ponyChaseCards");
+
+if (savedCards) {
+    try {
+        const parsedCards = JSON.parse(savedCards);
+
+        chaseCards.you = parsedCards.you || [];
+        chaseCards.girlfriend = parsedCards.girlfriend || [];
+    } catch (error) {
+        console.error("Could not load saved cards:", error);
+    }
+}
+
+
+// 2. FIND HTML ELEMENTS
+
 const tabButtons = document.querySelectorAll(".tab-button");
 
-// Find the title
 const profileTitle = document.getElementById("profile-title");
 
-// Find the card display area
 const cardList = document.getElementById("card-list");
 
+const addCardButton = document.getElementById("add-card-button");
 
-// Switch between profiles
+const formContainer = document.getElementById("card-form-container");
+
+const cardForm = document.getElementById("card-form");
+
+const cancelButton = document.getElementById("cancel-card-button");
+
+
+// 3. SAVE CARDS TO BROWSER
+
+function saveCards() {
+    try {
+        localStorage.setItem(
+            "ponyChaseCards",
+            JSON.stringify(chaseCards)
+        );
+
+        return true;
+
+    } catch (error) {
+        alert("Could not save your cards. The image may be too large.");
+
+        console.error(error);
+
+        return false;
+    }
+}
+
+
+// 4. SWITCH BETWEEN PROFILES
+
 function switchProfile(profile) {
 
-    // Update the currently selected profile
     currentProfile = profile;
 
-    // Update the page title
     if (profile === "you") {
         profileTitle.textContent = "Vel's Chase Cards";
     } else {
         profileTitle.textContent = "Ari's Chase Cards";
     }
 
-    // Update which tab looks active
     tabButtons.forEach(button => {
+
         button.classList.remove("active");
 
         if (button.dataset.profile === profile) {
             button.classList.add("active");
         }
+
     });
 
-    // Display the selected person's cards
     displayCards();
 }
 
 
-// Display chase cards
+// 5. DISPLAY CARDS
+
 function displayCards() {
 
-    // Get the cards belonging to the selected profile
     const cards = chaseCards[currentProfile];
 
-    // Clear the current display
     cardList.innerHTML = "";
 
-    // Check whether the person has any cards
     if (cards.length === 0) {
 
         const message = document.createElement("p");
 
         message.className = "empty-message";
+
         message.textContent = "No chase cards yet! Add your first card.";
 
         cardList.appendChild(message);
+
+        return;
     }
+
+    cards.forEach((card, index) => {
+
+        // Create the card container
+        const cardElement = document.createElement("div");
+
+        cardElement.className = "chase-card";
+
+        // Display uploaded image
+        if (card.image) {
+
+            const image = document.createElement("img");
+
+            image.src = card.image;
+
+            image.alt = card.name;
+
+            image.className = "chase-card-image";
+
+            cardElement.appendChild(image);
+
+        }
+
+        // Card name
+        const name = document.createElement("h3");
+
+        name.textContent = card.name;
+
+        cardElement.appendChild(name);
+
+        // Rarity
+        const rarity = document.createElement("span");
+
+        rarity.className = "card-rarity";
+
+        rarity.textContent = card.rarity;
+
+        cardElement.appendChild(rarity);
+
+        // Card information
+        const details = document.createElement("div");
+
+        details.className = "card-details";
+
+        details.textContent =
+            "Set: " + card.set +
+            " | Pack: " + card.pack +
+            " | Pull Chance: " + card.chance + "%";
+
+        cardElement.appendChild(details);
+
+        // Remove button
+        const removeButton = document.createElement("button");
+
+        removeButton.textContent = "Remove Card";
+
+        removeButton.className = "remove-card-button";
+
+        removeButton.addEventListener("click", () => {
+
+            if (confirm("Remove " + card.name + " from this chase list?")) {
+
+                chaseCards[currentProfile].splice(index, 1);
+
+                if (saveCards()) {
+                    displayCards();
+                }
+
+            }
+
+        });
+
+        cardElement.appendChild(removeButton);
+
+        // Add card to the page
+        cardList.appendChild(cardElement);
+
+    });
+
 }
 
 
-// Listen for clicks on the profile buttons
+// 6. OPEN THE ADD CARD FORM
+
+addCardButton.addEventListener("click", () => {
+
+    formContainer.classList.remove("hidden");
+
+});
+
+
+// 7. CLOSE THE ADD CARD FORM
+
+cancelButton.addEventListener("click", () => {
+
+    formContainer.classList.add("hidden");
+
+    cardForm.reset();
+
+});
+
+
+// 8. ADD A NEW CARD
+
+cardForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const name = document.getElementById("card-name").value.trim();
+
+    const set = document.getElementById("card-set").value.trim();
+
+    const rarity = document.getElementById("card-rarity").value;
+
+    const pack = document.getElementById("card-pack").value.trim();
+
+    const chance = Number(document.getElementById("card-chance").value);
+
+    const imageFile = document.getElementById("card-image").files[0];
+
+
+    // Check pull chance
+    if (!Number.isFinite(chance) || chance < 0 || chance > 100) {
+
+        alert("Pull chance must be between 0 and 100.");
+
+        return;
+    }
+
+
+    // Function that creates and saves the card
+    function createCard(imageData) {
+
+        const newCard = {
+            name: name,
+            set: set,
+            rarity: rarity,
+            pack: pack,
+            chance: chance,
+            image: imageData
+        };
+
+        chaseCards[currentProfile].push(newCard);
+
+        if (saveCards()) {
+
+            cardForm.reset();
+
+            formContainer.classList.add("hidden");
+
+            displayCards();
+
+        } else {
+
+            chaseCards[currentProfile].pop();
+
+        }
+
+    }
+
+
+    // Read uploaded image
+    if (imageFile) {
+
+        if (imageFile.size > 2 * 1024 * 1024) {
+
+            alert("Please use an image smaller than 2 MB.");
+
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+
+            createCard(reader.result);
+
+        };
+
+        reader.onerror = () => {
+
+            alert("There was a problem reading the image.");
+
+        };
+
+        reader.readAsDataURL(imageFile);
+
+    } else {
+
+        createCard(null);
+
+    }
+
+});
+
+
+// 9. PROFILE BUTTON EVENTS
+
 tabButtons.forEach(button => {
 
     button.addEventListener("click", () => {
@@ -79,6 +321,6 @@ tabButtons.forEach(button => {
 });
 
 
-// Display the initial profile
-displayCards();
+// 10. INITIALIZE WEBSITE
 
+displayCards();
