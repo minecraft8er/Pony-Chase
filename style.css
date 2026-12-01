@@ -146,3 +146,68 @@ footer {
     }
 }
 
+/* Add Card Form */
+.card-form-container {
+    background-color: #fcf7ff;
+    border: 2px solid #ead8f3;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.card-form-container h3 {
+    color: #805493;
+    margin-top: 0;
+}
+
+.hidden {
+    display: none;
+}
+
+#card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#card-form label {
+    font-weight: bold;
+    color: #765c80;
+    margin-top: 8px;
+}
+
+#card-form input,
+#card-form select {
+    padding: 12px;
+    border: 1px solid #ddc9e8;
+    border-radius: 8px;
+    background-color: white;
+    color: #57445f;
+    font-size: 15px;
+    width: 100%;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.form-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#save-card-button {
+    background-color: #c99cdd;
+    color: white;
+}
+
+#cancel-card-button {
+    background-color: #eadff0;
+    color: #765c80;
+}
+
