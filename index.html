@@ -133,6 +133,62 @@
             </div>
 
         </section>
+        
+        <!-- Card Detail Window -->
+        <div id="card-modal" class="card-modal hidden">
+        
+            <div class="modal-content">
+        
+                <button id="close-modal" class="close-modal">
+                    &times;
+                </button>
+        
+                <div class="modal-card-layout">
+        
+                    <div class="modal-image-container">
+                        <img id="modal-image" src="" alt="Card artwork">
+                        <div id="modal-no-image" class="modal-no-image hidden">
+                            No image uploaded
+                        </div>
+                    </div>
+        
+                    <div class="modal-card-info">
+        
+                        <h2 id="modal-name">Card Name</h2>
+        
+                        <span id="modal-rarity" class="card-rarity"></span>
+        
+                        <div class="modal-details">
+        
+                            <p>
+                                <strong>Set:</strong>
+                                <span id="modal-set"></span>
+                            </p>
+        
+                            <p>
+                                <strong>Pack:</strong>
+                                <span id="modal-pack"></span>
+                            </p>
+        
+                            <p>
+                                <strong>Pull Chance:</strong>
+                                <span id="modal-chance"></span>
+                            </p>
+        
+                        </div>
+        
+                        <button id="modal-remove" class="remove-card-button">
+                            Remove from Chase List
+                        </button>
+        
+                    </div>
+        
+                </div>
+        
+            </div>
+        
+        </div>
+
 
     </main>
 
