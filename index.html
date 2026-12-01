@@ -36,6 +36,81 @@
                     + Add Card
                 </button>
             </div>
+            
+            <!-- Add Card Form -->
+            <div id="card-form-container" class="card-form-container hidden">
+            
+                <h3>Add a Chase Card</h3>
+            
+                <form id="card-form">
+            
+                    <label for="card-name">Card Name</label>
+                    <input
+                        type="text"
+                        id="card-name"
+                        placeholder="Enter card name"
+                        required
+                    >
+            
+                    <label for="card-image">Card Image</label>
+                    <input
+                        type="file"
+                        id="card-image"
+                        accept="image/*"
+                    >
+            
+                    <label for="card-set">Set</label>
+                    <input
+                        type="text"
+                        id="card-set"
+                        placeholder="Enter set name"
+                        required
+                    >
+            
+                    <label for="card-rarity">Rarity</label>
+                    <select id="card-rarity" required>
+                        <option value="">Select rarity</option>
+                        <option value="Common">Common</option>
+                        <option value="Uncommon">Uncommon</option>
+                        <option value="Rare">Rare</option>
+                        <option value="Epic">Epic</option>
+                        <option value="Legendary">Legendary</option>
+                        <option value="Mythic">Mythic</option>
+                    </select>
+            
+                    <label for="card-pack">Pack</label>
+                    <input
+                        type="text"
+                        id="card-pack"
+                        placeholder="Enter pack name"
+                        required
+                    >
+            
+                    <label for="card-chance">Pull Chance (%)</label>
+                    <input
+                        type="number"
+                        id="card-chance"
+                        placeholder="Example: 0.5"
+                        min="0"
+                        max="100"
+                        step="any"
+                        required
+                    >
+            
+                    <div class="form-buttons">
+                        <button type="submit" id="save-card-button">
+                            Save Card
+                        </button>
+            
+                        <button type="button" id="cancel-card-button">
+                            Cancel
+                        </button>
+                    </div>
+            
+                </form>
+            
+            </div>
+
 
             <div id="card-list" class="card-list">
                 <p class="empty-message">
