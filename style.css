@@ -211,3 +211,57 @@ footer {
     color: #765c80;
 }
 
+
+/* Chase Card Display */
+
+.chase-card {
+    background-color: #fcf7ff;
+    border: 1px solid #ead8f3;
+    border-radius: 14px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.chase-card-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border-radius: 9px;
+    background-color: #f2eafa;
+}
+
+.chase-card h3 {
+    color: #805493;
+    margin: 12px 0 8px;
+}
+
+.card-rarity {
+    display: inline-block;
+    background-color: #ead8f3;
+    color: #805493;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card-details {
+    font-size: 13px;
+    color: #897692;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.remove-card-button {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5dce8;
+    color: #a65c7d;
+    cursor: pointer;
+}
+
+.remove-card-button:hover {
+    background-color: #edc5d8;
+}
